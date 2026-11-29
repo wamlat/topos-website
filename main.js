@@ -65,7 +65,7 @@ function initSwarm() {
     context.clearRect(0, 0, width, height)
     context.lineCap = 'round'
     const birdScale = Math.max(0.72, Math.min(width / 1300, 1.25))
-    const radius = Math.max(95, Math.min(width * 0.16, 190))
+    const radius = Math.max(40, Math.min(width * 0.06, 75))
     const damping = Math.exp(-12 * delta)
     pointer.influence += ((pointer.active ? 1 : 0) - pointer.influence) * (1 - Math.exp(-10 * delta))
 
@@ -83,7 +83,7 @@ function initSwarm() {
           const distance = Math.hypot(dx, dy)
           if (distance < radius) {
             const falloff = (1 - distance / radius) ** 2
-            const push = radius * 0.85 * falloff * pointer.influence * (0.85 + bird.depth * 0.08)
+            const push = radius * 0.45 * falloff * pointer.influence * (0.85 + bird.depth * 0.08)
             // Give a bird directly under the pointer a direction too.
             targetX = (distance > 0.01 ? dx / distance : Math.cos(bird.phase)) * push
             targetY = (distance > 0.01 ? dy / distance : Math.sin(bird.phase)) * push
@@ -97,7 +97,7 @@ function initSwarm() {
         const x = rest.x + bird.offsetX
         const y = rest.y + bird.offsetY
         const turn = Math.atan2(bird.velocityY, Math.abs(bird.velocityX) + 40)
-        const angle = rest.angle + turn * Math.min(Math.hypot(bird.velocityX, bird.velocityY) / 100, 0.65)
+        const angle = rest.angle + turn * Math.min(Math.hypot(bird.velocityX, bird.velocityY) / 100, 0.3)
         const size = bird.size * birdScale
         const wing = (0.3 + Math.sin(time * 2.1 + bird.phase) * 0.32) * size
         const cos = Math.cos(angle)
